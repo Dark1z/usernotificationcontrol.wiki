@@ -1,1 +1,1 @@
-Language Packs
+Language Packs can be found here : [usernotificationcontrol > lang-pack](https://github.com/Dark1z/usernotificationcontrol/tree/lang-pack)
