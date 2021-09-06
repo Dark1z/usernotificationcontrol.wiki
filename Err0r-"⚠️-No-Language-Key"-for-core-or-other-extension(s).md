@@ -1,0 +1,1 @@
+Err0r "⚠️ No Language Key" for core or other extension(s)
