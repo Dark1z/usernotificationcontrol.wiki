@@ -59,34 +59,34 @@ If you do not want to see the `⚠️ No Language Key` for the **Notification’
 Then do the following :   
 1. There are 2 Methods to Solve this Issue by extension developer(s) :   
    1. The **Easiest** Method is to have a language file which contain `NOTIFICATION_TYPE_ID_LANG_KEY`,   
-   coz of core phpBB code : https://github.com/phpbb/phpbb/blob/800bd98ae65779adfa6339b6bf1ac516e474648c/phpBB/phpbb/notification/manager.php#L500   
-   Example core code : https://github.com/phpbb/phpbb/blob/800bd98ae65779adfa6339b6bf1ac516e474648c/phpBB/language/en/ucp.php#L337-L346   
-   ```php
-   ...
-   $lang = array_merge($lang, [
-   ...
-   	'NOTIFICATION_TYPE_ID_LANG_KEY'	=> 'User Notification Name',
-   ...
-   ]);
-   ```
-   Where `NOTIFICATION_TYPE_ID_LANG_KEY` is the same `Language Key` found in that Notification’s additional Info.   
+      coz of core phpBB code : https://github.com/phpbb/phpbb/blob/800bd98ae65779adfa6339b6bf1ac516e474648c/phpBB/phpbb/notification/manager.php#L500   
+      Example core code : https://github.com/phpbb/phpbb/blob/800bd98ae65779adfa6339b6bf1ac516e474648c/phpBB/language/en/ucp.php#L337-L346   
+      ```php
+      ...
+      $lang = array_merge($lang, [
+      ...
+      	'NOTIFICATION_TYPE_ID_LANG_KEY'	=> 'User Notification Name',
+      ...
+      ]);
+      ```
+      Where `NOTIFICATION_TYPE_ID_LANG_KEY` is the same `Language Key` found in that Notification’s additional Info.   
    1. The **Recommended** Method is to provide as`lang` for `$notification_option` in Notification Type Class,   
-   coz of core phpBB code : https://github.com/phpbb/phpbb/blob/800bd98ae65779adfa6339b6bf1ac516e474648c/phpBB/phpbb/notification/manager.php#L502   
-   Example core code : https://github.com/phpbb/phpbb/blob/800bd98ae65779adfa6339b6bf1ac516e474648c/phpBB/phpbb/notification/type/admin_activate_user.php#L40   
-   ```php
-   namespace <vendor>\<ext>\notification\type;
-
-   class <notification_name> extends \phpbb\notification\type\base
-   {
-   ...
-   	static public $notification_option = [
-   		'lang'	=> 'LANG_KEY_OF_NOTIFICATION',
-   		...
-   	];
-   ...
-   }
-   ```
-   Where `LANG_KEY_OF_NOTIFICATION` is the same `Language Key` found in that Notification’s additional Info.   
+      coz of core phpBB code : https://github.com/phpbb/phpbb/blob/800bd98ae65779adfa6339b6bf1ac516e474648c/phpBB/phpbb/notification/manager.php#L502   
+      Example core code : https://github.com/phpbb/phpbb/blob/800bd98ae65779adfa6339b6bf1ac516e474648c/phpBB/phpbb/notification/type/admin_activate_user.php#L40   
+      ```php
+      namespace <vendor>\<ext>\notification\type;
+   
+      class <notification_name> extends \phpbb\notification\type\base
+      {
+      ...
+      	static public $notification_option = [
+      		'lang'	=> 'LANG_KEY_OF_NOTIFICATION',
+      		...
+      	];
+      ...
+      }
+      ```
+      Where `LANG_KEY_OF_NOTIFICATION` is the same `Language Key` found in that Notification’s additional Info.   
 
 1. There is a Method to Solve this Issue by extension user(s) :   
    It's possible for users to easily add their own custom language file, which can contain any missing Language Key(s).   
@@ -95,23 +95,23 @@ Then do the following :
    >For English [en] : `<Root_Of_phpBB>/ext/dark1/usernotificationcontrol/language/en/lang_unc_custom.php`
    >For Other Languages : `<Root_Of_phpBB>/ext/dark1/usernotificationcontrol/language/<lang_iso_code>/lang_unc_custom.php`
    >1. Add this contents in above created file(s) :
-   >```php
-   ><?php
-   >
-   >if (!defined('IN_PHPBB'))
-   >{
-   >	exit;
-   >}
-   >
-   >if (empty($lang) || !is_array($lang))
-   >{
-   >	$lang = [];
-   >}
-   >
-   >$lang = array_merge($lang, [
-   >	'NOTIFICATION_TYPE_GROUP_REQUEST_APPROVED'	=> 'Group Request Approved',
-   >	'LANG_KEY_OF_NOTIFICATION'			=> 'Notification Name',
-   >]);
-   >```
-   >Where `LANG_KEY_OF_NOTIFICATION` is the same `Language Key` found in that Notification’s additional Info.   
+   >      ```php
+   >      <?php
+   >      
+   >      if (!defined('IN_PHPBB'))
+   >      {
+   >      	exit;
+   >      }
+   >      
+   >      if (empty($lang) || !is_array($lang))
+   >      {
+   >      	$lang = [];
+   >      }
+   >      
+   >      $lang = array_merge($lang, [
+   >      	'NOTIFICATION_TYPE_GROUP_REQUEST_APPROVED'	=> 'Group Request Approved',
+   >      	'LANG_KEY_OF_NOTIFICATION'			=> 'Notification Name',
+   >      ]);
+   >      ```
+   >      Where `LANG_KEY_OF_NOTIFICATION` is the same `Language Key` found in that Notification’s additional Info.   
    >1. Save the file(s), then purge the cache & done.
